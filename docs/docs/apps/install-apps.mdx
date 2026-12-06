@@ -126,6 +126,14 @@ homebutler install status uptime-kuma
 
 After the containers are gone the same command prints `🔴 uptime-kuma: stopped`. It exits with status 0 in both cases, and with status 1 when the app was never installed (`error: uptime-kuma is not installed`).
 
+The state counts every service in the app's compose file. It is `running` only when all of them are running, and `stopped` when none is up. If you added a service to the file and it isn't running, the state names it:
+
+```text
+🔴 it-tools: worker exited
+```
+
+A service with no container at all reads `worker missing`. Containers left by `docker compose run` aren't counted. Every app in the catalog has one service; for one service the state is Docker's, such as `paused`.
+
 `install uninstall` runs `docker compose down`. It removes the containers and network and leaves the folder and its data in place:
 
 ```bash

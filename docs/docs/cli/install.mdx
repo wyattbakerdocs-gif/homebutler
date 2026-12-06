@@ -158,6 +158,8 @@ homebutler install status <app> [flags]
 | --- | --- |
 | `app` | App name. |
 
+The state is `running` when every service in the app's compose file is running, and `stopped` when none is up. Otherwise it names the services that are not running, such as `🔴 it-tools: worker exited` or `worker missing`. The command prints to stderr and has no `--json` form.
+
 For an app that is not installed, the command is an error.
 
 ```bash
